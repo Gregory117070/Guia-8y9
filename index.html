@@ -1,0 +1,1765 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud y Seguridad Laboral – Odontología | Joe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2330;
+  --border: #30363d;
+  --accent: #58c4dc;
+  --accent2: #f0883e;
+  --accent3: #7ce38b;
+  --accent4: #d2a8ff;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --danger: #f85149;
+  --success: #3fb950;
+  --warn: #d29922;
+  --tutor: #58c4dc;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRID BG ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(88,196,220,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88,196,220,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative; z-index:10;
+  padding: 2rem 2rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(13,17,23,.98) 0%, transparent 100%);
+}
+
+.header-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+
+.logo {
+  width: 56px; height: 56px;
+  background: linear-gradient(135deg, var(--accent), var(--accent4));
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; flex-shrink:0;
+  box-shadow: 0 0 24px rgba(88,196,220,.3);
+}
+
+.header-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent4));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header-text p { font-size: .85rem; color: var(--text-muted); margin-top:.2rem; }
+
+.tag {
+  margin-left:auto;
+  background: rgba(88,196,220,.1);
+  border: 1px solid rgba(88,196,220,.3);
+  color: var(--accent);
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap;
+}
+
+/* ── NAV TABS ── */
+nav {
+  position: sticky; top:0; z-index:20;
+  background: rgba(13,17,23,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; gap:.5rem; padding:.75rem 1.5rem;
+  overflow-x:auto; scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar { display:none; }
+
+.tab-btn {
+  flex-shrink:0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  padding: .5rem 1.1rem;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: var(--surface); color: var(--text); }
+.tab-btn.active {
+  background: rgba(88,196,220,.12);
+  border-color: rgba(88,196,220,.4);
+  color: var(--accent);
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1100px; margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  position: relative; z-index:1;
+}
+
+/* ── SECTION PANEL ── */
+.section { display:none; }
+.section.active { display:block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+
+/* ── TOPIC CARD ── */
+.topic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.topic-card:hover { border-color: rgba(88,196,220,.3); }
+
+.topic-header {
+  display:flex; align-items:center; gap:1rem;
+  padding:1rem 1.4rem;
+  cursor:pointer;
+  user-select:none;
+}
+.topic-icon {
+  width:36px; height:36px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; flex-shrink:0;
+}
+.topic-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem; font-weight:700;
+  flex:1;
+}
+.topic-header .chevron {
+  color: var(--text-dim); transition: transform .25s;
+  font-size: .85rem;
+}
+.topic-card.open .chevron { transform: rotate(180deg); }
+
+.topic-body {
+  display:none;
+  padding: 0 1.4rem 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.topic-card.open .topic-body { display:block; }
+
+.topic-body p, .topic-body li {
+  font-size:.9rem; line-height:1.7; color: var(--text);
+}
+.topic-body ul { list-style:none; padding-left:.5rem; }
+.topic-body li {
+  padding:.3rem 0 .3rem 1.2rem;
+  position:relative;
+}
+.topic-body li::before {
+  content:'▸';
+  position:absolute; left:0;
+  color: var(--accent); font-size:.75rem;
+}
+
+.topic-body h4 {
+  font-size:.85rem; font-weight:600;
+  color: var(--accent2);
+  margin: 1rem 0 .4rem;
+  text-transform:uppercase; letter-spacing:.08em;
+}
+
+/* ── EXPAND BOX ── */
+.expand-btn {
+  display:inline-flex; align-items:center; gap:.4rem;
+  margin-top:1rem;
+  background: rgba(88,196,220,.08);
+  border: 1px solid rgba(88,196,220,.25);
+  color: var(--accent);
+  padding:.45rem 1rem;
+  border-radius:8px;
+  font-size:.82rem; font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+}
+.expand-btn:hover { background: rgba(88,196,220,.18); }
+
+.expand-content {
+  display:none;
+  margin-top:.9rem;
+  background: rgba(88,196,220,.05);
+  border-left: 3px solid var(--accent);
+  padding:1rem 1.2rem;
+  border-radius: 0 8px 8px 0;
+  font-size:.88rem; line-height:1.8;
+}
+.expand-content.visible { display:block; animation:fadeIn .25s; }
+
+/* ── AUDIO BTN ── */
+.audio-btn {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background: rgba(240,136,62,.08);
+  border: 1px solid rgba(240,136,62,.3);
+  color: var(--accent2);
+  padding:.45rem 1rem;
+  border-radius:8px;
+  font-size:.82rem; font-weight:500;
+  cursor:pointer;
+  transition:all .2s;
+  margin-left:.5rem;
+}
+.audio-btn:hover { background:rgba(240,136,62,.18); }
+.audio-btn.playing { background:rgba(240,136,62,.2); border-color:var(--accent2); }
+.audio-btn .pulse {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--accent2);
+}
+.audio-btn.playing .pulse {
+  animation: audioPulse .6s ease-in-out infinite alternate;
+}
+@keyframes audioPulse { from{transform:scale(1)} to{transform:scale(1.6)} }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  display:flex; align-items:center; gap:.8rem;
+  margin-bottom:1.5rem;
+}
+.section-title .ico {
+  width:44px; height:44px;
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;
+}
+.section-title h2 {
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem; font-weight:700;
+}
+.section-title p { font-size:.82rem; color:var(--text-muted); }
+
+/* ── LAW CARD ── */
+.law-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius:10px;
+  padding:1rem 1.2rem;
+  margin-bottom:.8rem;
+}
+.law-card .law-num {
+  font-family:'DM Mono',monospace;
+  font-size:.78rem;
+  color: var(--accent4);
+  background: rgba(210,168,255,.08);
+  border:1px solid rgba(210,168,255,.2);
+  padding:.15rem .5rem; border-radius:5px;
+  display:inline-block; margin-bottom:.5rem;
+}
+.law-card p { font-size:.87rem; line-height:1.65; }
+
+/* ── INFRACTION TABLE ── */
+.infraction-grid {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  gap:1rem; margin-top:1rem;
+}
+@media(max-width:700px){ .infraction-grid{grid-template-columns:1fr;} }
+
+.inf-card {
+  border-radius:12px; padding:1.2rem;
+  border: 1px solid;
+}
+.inf-leve { background:rgba(61,189,147,.07); border-color:rgba(61,189,147,.3); }
+.inf-grave { background:rgba(210,153,34,.07); border-color:rgba(210,153,34,.3); }
+.inf-muy { background:rgba(248,81,73,.07); border-color:rgba(248,81,73,.3); }
+
+.inf-card .badge {
+  display:inline-block; padding:.2rem .7rem;
+  border-radius:999px; font-size:.72rem; font-weight:600;
+  margin-bottom:.7rem;
+}
+.inf-leve .badge { background:rgba(61,189,147,.2); color:#3dbd93; }
+.inf-grave .badge { background:rgba(210,153,34,.2); color:#d29922; }
+.inf-muy .badge { background:rgba(248,81,73,.2); color:#f85149; }
+
+.inf-card .ut { font-size:1.5rem; font-weight:700; margin:.3rem 0; }
+.inf-leve .ut { color:#3dbd93; }
+.inf-grave .ut { color:#d29922; }
+.inf-muy .ut { color:#f85149; }
+
+.inf-card ul { list-style:none; }
+.inf-card li { font-size:.82rem; line-height:1.5; padding:.2rem 0 .2rem 1rem; position:relative; }
+.inf-card li::before { content:'•'; position:absolute; left:0; }
+.inf-leve li::before { color:#3dbd93; }
+.inf-grave li::before { color:#d29922; }
+.inf-muy li::before { color:#f85149; }
+
+/* ── DELEGATION TABLE ── */
+.del-table {
+  width:100%; border-collapse:collapse; margin-top:1rem;
+  font-size:.85rem;
+}
+.del-table th {
+  background:rgba(88,196,220,.1);
+  color:var(--accent);
+  padding:.6rem .8rem; text-align:left;
+  font-weight:600;
+}
+.del-table td {
+  padding:.55rem .8rem;
+  border-bottom:1px solid var(--border);
+}
+.del-table tr:hover td { background:rgba(255,255,255,.02); }
+
+/* ── CONSULTORIO SPECS ── */
+.spec-grid {
+  display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+  gap:.8rem; margin-top:1rem;
+}
+.spec-item {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px; padding:1rem;
+  display:flex; flex-direction:column; gap:.3rem;
+}
+.spec-item .spec-label { font-size:.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.07em; }
+.spec-item .spec-val { font-size:1.1rem; font-weight:700; color:var(--accent3); }
+.spec-item .spec-desc { font-size:.78rem; color:var(--text-muted); }
+
+/* ── TUTOR PANEL ── */
+#tutor-float {
+  position:fixed; bottom:1.5rem; right:1.5rem; z-index:100;
+}
+.tutor-btn {
+  width:60px; height:60px; border-radius:50%;
+  background: linear-gradient(135deg,var(--tutor),var(--accent4));
+  border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem;
+  box-shadow:0 4px 20px rgba(88,196,220,.4);
+  transition:transform .2s, box-shadow .2s;
+  position:relative; z-index:2;
+}
+.tutor-btn:hover { transform:scale(1.08); box-shadow:0 6px 28px rgba(88,196,220,.6); }
+.tutor-btn .notif {
+  position:absolute; top:-2px; right:-2px;
+  width:14px; height:14px; border-radius:50%;
+  background:var(--accent2);
+  border:2px solid var(--bg);
+  animation: popIn .3s ease;
+}
+@keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+
+.tutor-panel {
+  position:absolute; bottom:70px; right:0;
+  width: min(380px, 90vw);
+  background:var(--surface);
+  border:1px solid rgba(88,196,220,.3);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.6);
+  display:none;
+  flex-direction:column;
+}
+.tutor-panel.open { display:flex; animation:slideUp .25s ease; }
+@keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.tutor-header {
+  background:linear-gradient(135deg,rgba(88,196,220,.15),rgba(210,168,255,.1));
+  padding:.9rem 1.1rem;
+  display:flex; align-items:center; gap:.8rem;
+  border-bottom:1px solid var(--border);
+}
+.tutor-avatar {
+  width:40px; height:40px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent4));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem; flex-shrink:0;
+}
+.tutor-header .t-name { font-weight:600; font-size:.9rem; }
+.tutor-header .t-title { font-size:.73rem; color:var(--text-muted); }
+.tutor-close {
+  margin-left:auto; background:none; border:none;
+  color:var(--text-muted); cursor:pointer; font-size:1.1rem;
+  padding:.2rem;
+}
+
+.tutor-messages {
+  padding:1rem;
+  max-height:300px;
+  overflow-y:auto;
+  display:flex; flex-direction:column; gap:.7rem;
+  scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+}
+
+.msg {
+  padding:.7rem .9rem;
+  border-radius:10px;
+  font-size:.83rem; line-height:1.6;
+  max-width:90%;
+}
+.msg.bot {
+  background:rgba(88,196,220,.1);
+  border:1px solid rgba(88,196,220,.2);
+  align-self:flex-start;
+}
+.msg.user {
+  background:rgba(210,168,255,.1);
+  border:1px solid rgba(210,168,255,.2);
+  align-self:flex-end;
+}
+.msg.loading {
+  background:rgba(88,196,220,.06);
+  border:1px dashed rgba(88,196,220,.2);
+}
+
+.tutor-input-row {
+  display:flex; gap:.5rem;
+  padding:.8rem;
+  border-top:1px solid var(--border);
+}
+.tutor-input {
+  flex:1;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+  padding:.5rem .8rem;
+  font-family:'DM Sans',sans-serif;
+  font-size:.83rem;
+  outline:none;
+}
+.tutor-input:focus { border-color:rgba(88,196,220,.4); }
+.tutor-send {
+  background:var(--accent);
+  border:none; border-radius:8px;
+  color:var(--bg); padding:.5rem .8rem;
+  cursor:pointer; font-size:.9rem;
+  transition:opacity .2s;
+}
+.tutor-send:hover { opacity:.85; }
+
+/* ── CONTEXT SELECTOR ── */
+.ctx-chips {
+  display:flex; gap:.4rem; flex-wrap:wrap;
+  padding:.6rem .8rem;
+  border-bottom:1px solid var(--border);
+}
+.ctx-chip {
+  font-size:.72rem; padding:.2rem .6rem; border-radius:6px;
+  cursor:pointer; border:1px solid var(--border);
+  color:var(--text-muted); background:transparent;
+  transition:all .15s;
+  font-family:'DM Sans',sans-serif;
+}
+.ctx-chip:hover { background:var(--surface2); color:var(--text); }
+.ctx-chip.active { background:rgba(88,196,220,.12); border-color:rgba(88,196,220,.35); color:var(--accent); }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box {
+  background:rgba(124,227,139,.07);
+  border:1px solid rgba(124,227,139,.25);
+  border-radius:10px;
+  padding:1rem 1.2rem;
+  margin-top:1rem;
+  font-size:.88rem; line-height:1.7;
+}
+.highlight-box strong { color:var(--accent3); }
+
+.warn-box {
+  background:rgba(210,153,34,.07);
+  border:1px solid rgba(210,153,34,.25);
+  border-radius:10px;
+  padding:.8rem 1.1rem;
+  margin-top:.7rem;
+  font-size:.85rem; line-height:1.65;
+  color:var(--warn);
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  header { padding:1.2rem 1rem .8rem; }
+  main { padding:1.2rem 1rem 3rem; }
+  .header-inner { gap:.8rem; }
+  .tag { display:none; }
+}
+
+/* ── SCROLL TOP ── */
+#scroll-top {
+  position:fixed; bottom:1.5rem; left:1.5rem; z-index:99;
+  width:42px; height:42px; border-radius:50%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  cursor:pointer; font-size:1rem;
+  display:none; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+#scroll-top:hover { border-color:var(--accent); color:var(--accent); }
+#scroll-top.visible { display:flex; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">🦷</div>
+    <div class="header-text">
+      <h1>Salud y Seguridad Laboral en Odontología</h1>
+      <p>Temas 8 &amp; 9 · Primer año de Odontología · Guía interactiva para Joe</p>
+    </div>
+    <div class="tag">v2.0 · 2 Temas</div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showSection('t8-intro',this)">🏗 Fundamentos SSL</button>
+    <button class="tab-btn" onclick="showSection('t8-tecnicas',this)">🔬 Técnicas Prevención</button>
+    <button class="tab-btn" onclick="showSection('t8-consultorio',this)">🏥 Consultorio Odont.</button>
+    <button class="tab-btn" onclick="showSection('t9-constituc',this)">⚖️ Marco Jurídico</button>
+    <button class="tab-btn" onclick="showSection('t9-leyes',this)">📜 Leyes Orgánicas</button>
+    <button class="tab-btn" onclick="showSection('t9-lopcymat',this)">🛡 LOPCYMAT</button>
+    <button class="tab-btn" onclick="showSection('t9-sanciones',this)">⚠️ Infracciones</button>
+    <button class="tab-btn" onclick="showSection('t9-normas',this)">🌐 Normas</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 8 – SECCIÓN 1: FUNDAMENTOS
+══════════════════════════════════════════════ -->
+<div id="t8-intro" class="section active">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(88,196,220,.12)">🏗</div>
+    <div>
+      <h2>Fundamentos de Salud y Seguridad Laboral</h2>
+      <p>Tema 8 · Conceptos base, protección y principios de prevención</p>
+    </div>
+  </div>
+
+  <!-- CARD 1 -->
+  <div class="topic-card" id="card-ssl">
+    <div class="topic-header" onclick="toggleCard('card-ssl')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">📋</div>
+      <h3>¿Qué es la Salud y Seguridad Laboral?</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Anteriormente denominada <strong>«Seguridad e Higiene en el Trabajo»</strong>, es la <em>aplicación de medidas y el desarrollo de actividades necesarias</em> para la prevención de riesgos derivados del trabajo.</p>
+      <h4>Definición de Salud – OMS</h4>
+      <p>Es el <strong>completo bienestar físico, mental y social</strong>, y no solo la ausencia de enfermedad o afecciones.</p>
+      <h4>OIT – Organización Internacional del Trabajo</h4>
+      <p>Organismo que se encarga de <strong>mejorar permanentemente las condiciones de trabajo</strong> a través de convenios internacionales.</p>
+      <h4>Condiciones de Salud y Seguridad Laboral</h4>
+      <ul>
+        <li>Prevenir accidentes laborales y promover el cuidado de maquinaria, herramientas e implementos.</li>
+        <li>Manifestaciones en la salud: accidentes laborales, enfermedades del trabajo, accidentes en trayecto y enfermedades terminales.</li>
+        <li>Todos los trabajadores están amparados por leyes y reglamentos.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-ssl')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-ssl" onclick="readText('ssl-text','aud-ssl')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-ssl" class="expand-content" hidden>
+        <p id="ssl-text"><strong>📘 En términos sencillos:</strong> La SSL es todo lo que hacemos para que trabajar no nos enferme ni nos lastime. Imagina que en el consultorio dental trabajas con instrumentos cortantes, sustancias químicas, rayos X y aerosoles. Sin medidas de seguridad, podrías cortarte, inhalar vapores tóxicos o exponerte a radiación. La SSL incluye las batas, los guantes, la ventilación, los protocolos de esterilización, y mucho más. <br><br>La OMS define salud de forma amplia: no basta con «no estar enfermo», sino que necesitas bienestar <em>físico</em> (sin lesiones), <em>mental</em> (sin estrés crónico) y <em>social</em> (relaciones laborales sanas). La OIT, por su parte, es la agencia de la ONU que crea tratados (convenios) que los países firman para comprometerse a proteger a sus trabajadores.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="topic-card" id="card-espacios">
+    <div class="topic-header" onclick="toggleCard('card-espacios')">
+      <div class="topic-icon" style="background:rgba(124,227,139,.1)">🔬</div>
+      <h3>Espacios que abarca la Salud y Seguridad</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h4>1. Medicina del Trabajo</h4>
+      <p>Se refiere a los efectos del trabajo sobre la salud: enfermedades profesionales y accidentes laborales.</p>
+      <h4>2. Higiene y Seguridad Industrial</h4>
+      <p>Abarca las condiciones del trabajo y sus riesgos. Comprende tres disciplinas:</p>
+      <ul>
+        <li><strong>Seguridad Laboral</strong> – protección en el lugar de trabajo.</li>
+        <li><strong>Seguridad del Trabajo</strong> – enfocada en los procesos.</li>
+        <li><strong>Seguridad Ocupacional</strong> – protección integral del trabajador.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-espacios')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-espacios" onclick="readText('esp-text','aud-espacios')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-espacios" class="expand-content">
+        <p id="esp-text"><strong>🔬 Ejemplo práctico en odontología:</strong><br>
+        • <em>Medicina del Trabajo</em> → Un dentista que desarrolla síndrome del túnel carpiano por la postura repetitiva. Ese es un efecto del trabajo sobre la salud.<br>
+        • <em>Higiene Industrial</em> → Medir si el mercurio del amalgamador está dentro de límites seguros en el aire del consultorio.<br>
+        • <em>Seguridad Industrial</em> → Asegurarse de que la autoclave funcione correctamente para que no explote o queme al personal.<br><br>
+        La diferencia clave: <strong>higiene</strong> → enfermedades graduales por exposición, <strong>seguridad</strong> → accidentes súbitos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="topic-card" id="card-evol">
+    <div class="topic-header" onclick="toggleCard('card-evol')">
+      <div class="topic-icon" style="background:rgba(210,168,255,.1)">📅</div>
+      <h3>Evolución Histórica</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <ul>
+        <li><strong>1802</strong> – Primeras leyes para proteger la salud de trabajadores en hilanderías y fábricas (Europa).</li>
+        <li><strong>1811</strong> – Leyes de compensación por accidentes de trabajo.</li>
+        <li><strong>1912</strong> – Nacimiento del Consejo Nacional de Seguridad.</li>
+        <li><strong>1ª Guerra Mundial</strong> – Surge la higiene industrial a raíz del estudio de puestos de trabajo.</li>
+        <li><strong>Siglo XX</strong> – En la 1ª reunión del Comité Mixto OIT–OMS se define por primera vez el término «medicina del trabajo».</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARD 4 -->
+  <div class="topic-card" id="card-prevprot">
+    <div class="topic-header" onclick="toggleCard('card-prevprot')">
+      <div class="topic-icon" style="background:rgba(240,136,62,.1)">🛡</div>
+      <h3>Protección vs. Prevención</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="highlight-box">
+        <strong>⚡ Regla de oro: Primero se lleva a cabo la PREVENCIÓN y luego la PROTECCIÓN.</strong>
+      </div>
+      <h4>Protección – evitar o disminuir el daño</h4>
+      <ul>
+        <li><strong>Individual:</strong> bata, guantes, tapaboca.</li>
+        <li><strong>Colectiva:</strong> limpieza, desinfección, enjuague bucal.</li>
+      </ul>
+      <h4>Prevención – técnica orientada a reconocer, evaluar y controlar riesgos</h4>
+      <p>Actúa antes de que ocurra el daño, para evitar o disminuir los riesgos derivados del trabajo.</p>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-pp')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-pp" onclick="readText('pp-text','aud-pp')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-pp" class="expand-content">
+        <p id="pp-text"><strong>💡 Analogía para recordarlo:</strong> Piensa en la lluvia. <em>Prevención</em> = revisar el pronóstico del tiempo y planear no salir. <em>Protección</em> = llevar paraguas cuando ya estás bajo la lluvia. Siempre es mejor no mojarse que usar paraguas.<br><br>
+        En el consultorio dental: <em>Prevención</em> = colocar barreras protectoras en el equipo antes de atender al paciente. <em>Protección</em> = ponerse los guantes una vez que el procedimiento comenzó. Ambas son necesarias, pero el orden importa.<br><br>
+        <strong>Ejemplo dental concreto:</strong> antes de hacer una extracción, la prevención implica tener todo esterilizado, conocer si el paciente es portador de VIH, tener los EPP listos. La protección es usar los guantes dobles durante el procedimiento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5 -->
+  <div class="topic-card" id="card-principios">
+    <div class="topic-header" onclick="toggleCard('card-principios')">
+      <div class="topic-icon" style="background:rgba(124,227,139,.1)">✅</div>
+      <h3>Principios Básicos de Prevención de Riesgos Laborales</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <ul>
+        <li>Todos los accidentes pueden y deben evitarse.</li>
+        <li>El liderazgo de dirección (un jefe receptivo a los trabajadores).</li>
+        <li>Los trabajadores son los verdaderos actores de la prevención.</li>
+        <li>Formación, información, prevención y calidad de vida laboral.</li>
+        <li>Control de riesgos es un buen negocio (al empleador no le conviene pagar indemnizaciones).</li>
+        <li>Integración de la seguridad desde el inicio hasta el final del trabajo.</li>
+        <li>Todo accidente e incidente debe ser investigado.</li>
+        <li>Las normas de prevención y prácticas operativas deben respetarse.</li>
+        <li>Prevención y evolución de la técnica van de la mano.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARD 6 -->
+  <div class="topic-card" id="card-riesgos">
+    <div class="topic-header" onclick="toggleCard('card-riesgos')">
+      <div class="topic-icon" style="background:rgba(248,81,73,.1)">⚠️</div>
+      <h3>Riesgos Derivados del Trabajo</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Consiste en <strong>identificar y valorar los factores de riesgo</strong> en el medio laboral y adoptar las medidas de prevención ante los riesgos detectados.</p>
+      <h4>Salud y Seguridad en la Empresa</h4>
+      <p><strong>Puesto de Trabajo:</strong> evaluar riesgos para planificar formación, precauciones y medidas de prevención/protección.</p>
+      <h4>Formación Específica en SSL</h4>
+      <p>Capacitación para: gerentes, directivos, representantes de trabajadores, expertos y especialistas.</p>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-riesgos')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-riesgos" onclick="readText('riesgos-text','aud-riesgos')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-riesgos" class="expand-content">
+        <p id="riesgos-text"><strong>🦷 Riesgos específicos en odontología:</strong><br>
+        • <em>Biológicos:</em> VIH, hepatitis B y C, COVID-19 (aerosoles y salpicaduras).<br>
+        • <em>Físicos:</em> radiación ionizante (rayos X), ruido del compresor, iluminación inadecuada.<br>
+        • <em>Químicos:</em> mercurio del amalgamador, monómeros de resina, desinfectantes como glutaraldehído.<br>
+        • <em>Ergonómicos:</em> postura estática prolongada, movimientos repetitivos, síndrome del túnel carpiano.<br>
+        • <em>Psicosociales:</em> estrés por alta demanda de pacientes, ansiedad ante pacientes difíciles.<br><br>
+        La evaluación de riesgos implica: 1) identificar qué puede salir mal, 2) estimar la probabilidad, 3) implementar controles. En odontología esto se hace por cada puesto (recepcionista, asistente, odontólogo).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 8 – SECCIÓN 2: TÉCNICAS DE PREVENCIÓN
+══════════════════════════════════════════════ -->
+<div id="t8-tecnicas" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(124,227,139,.12)">🔬</div>
+    <div>
+      <h2>Técnicas de Prevención</h2>
+      <p>Tema 8 · Actúan sobre los riesgos antes de que produzcan daños</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-tec-medica">
+    <div class="topic-header" onclick="toggleCard('card-tec-medica')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">🩺</div>
+      <h3>Técnica Médica de Prevención</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Va dirigida directamente al <strong>trabajador</strong>. Incluye conocimiento médico preventivo:</p>
+      <ul>
+        <li>Examen pre-empleo.</li>
+        <li>Tratamientos médicos preventivos (vacunas).</li>
+        <li>Medicamentos que refuercen la salud.</li>
+        <li>Selección del profesional adecuado.</li>
+        <li>Capacitación y educación sanitaria (hábitos de salud).</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-tmed')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-tmed" onclick="readText('tmed-text','aud-tmed')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-tmed" class="expand-content">
+        <p id="tmed-text"><strong>💉 En un consultorio dental, la técnica médica incluye:</strong><br>
+        • Examen pre-empleo: antes de contratar a un asistente, se le hacen exámenes de sangre, VIH, hepatitis B y C, prueba de tuberculosis (PPD).<br>
+        • Vacunación obligatoria: todo personal odontológico debe estar vacunado contra hepatitis B (3 dosis), tétanos, influenza y COVID-19.<br>
+        • El odontólogo con hepatitis B activa no podría ejercer procedimientos invasivos (riesgo de transmitir al paciente). La selección del profesional apto incluye revisar su estado serológico.<br>
+        • Educación sanitaria: enseñar al personal a NO comer, beber ni maquillarse dentro del área clínica, ya que los guantes contaminados pueden llevar patógenos a la boca.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-tec-nomedica">
+    <div class="topic-header" onclick="toggleCard('card-tec-nomedica')">
+      <div class="topic-icon" style="background:rgba(210,168,255,.1)">🏭</div>
+      <h3>Técnicas No Médicas de Prevención</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Se realizan en el <strong>medio ambiente de trabajo</strong>:</p>
+      <ul>
+        <li><strong>Seguridad del trabajo</strong> – contra accidentes.</li>
+        <li><strong>Higiene del trabajo</strong> – contra enfermedades.</li>
+        <li><strong>Ergonomía</strong> – contra fatiga en el trabajo.</li>
+        <li><strong>Psicosociología</strong> – contra la inadaptación hombre-trabajo.</li>
+        <li>Organización de la empresa, educación y formación.</li>
+        <li>Facilitar hábitos de defensa.</li>
+        <li>Formación, participación y política social.</li>
+        <li>Acción legislativa e inspecciones de trabajo.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-tnomed')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-tnomed" onclick="readText('tnomed-text','aud-tnomed')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-tnomed" class="expand-content">
+        <p id="tnomed-text"><strong>🦷 Técnicas no médicas aplicadas en odontología:</strong><br>
+        • <em>Ergonomía:</em> ajustar la silla del odontólogo para que quede a 90° en rodillas y cadera, colocar el instrumental al alcance para evitar torsiones de columna. Los equipos de última generación tienen brazos articulados para no forzar la espalda.<br>
+        • <em>Higiene:</em> sistema de ventilación que extraiga los aerosoles generados por la pieza de mano de alta velocidad (contienen bacterias y saliva).<br>
+        • <em>Psicosociología:</em> un odontólogo que atiende 12 pacientes diarios con casos difíciles puede desarrollar burnout. La psicosociología propone rotar tareas, implementar pausas activas y crear un entorno de trabajo positivo.<br>
+        • <em>Legislación:</em> las inspecciones del INPSASEL verifican que se cumplan estas normas en la clínica.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-tec-seg">
+    <div class="topic-header" onclick="toggleCard('card-tec-seg')">
+      <div class="topic-icon" style="background:rgba(240,136,62,.1)">🔐</div>
+      <h3>Técnicas de Seguridad</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Detectan los riesgos de accidentes, los suprimen y protegen de daños que puedan ocasionar. Se dividen en:</p>
+      <h4>1. Técnicas de Seguridad Analítica</h4>
+      <p>Analiza causa, origen y por qué ocurre. Utiliza:</p>
+      <ul>
+        <li><strong>Muestreo:</strong> a través de los trabajadores o del espacio físico.</li>
+        <li><strong>Medición:</strong> con equipos de laboratorio y personal capacitado.</li>
+      </ul>
+      <h4>2. Técnicas de Seguridad Operativa</h4>
+      <p>Evita accidentes mediante medidas correctoras:</p>
+      <ul>
+        <li>Diseño de edificaciones pensando en seguridad e higiene.</li>
+        <li>Diseño ergonómico del puesto de trabajo.</li>
+        <li>Sistemas y equipos de protección colectiva.</li>
+        <li>Ventilación e iluminación adecuadas.</li>
+        <li>Equipos de Protección Personal (EPP) específicos.</li>
+        <li>Señalización.</li>
+        <li>Uso de herramientas y manuales adecuados.</li>
+        <li>Reducción del tiempo de exposición.</li>
+        <li>Rotación de puestos de trabajo.</li>
+      </ul>
+      <h4>3. Técnicas de Seguridad Organizativa</h4>
+      <p>Son los entes que evalúan todo. Ejemplos:</p>
+      <ul>
+        <li>Departamentos de higiene y seguridad.</li>
+        <li>Delegados de prevención.</li>
+        <li>Centros de bioseguridad.</li>
+        <li>Comité de Seguridad y Salud Laboral.</li>
+        <li>Reglamento de la LOPCYMAT.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-tseg')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-tseg" onclick="readText('tseg-text','aud-tseg')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-tseg" class="expand-content">
+        <p id="tseg-text"><strong>🔬 Las 3 técnicas de seguridad explicadas con ejemplos dentales:</strong><br><br>
+        <strong>Analítica</strong> → El INPSASEL visita un consultorio y toma muestras del aire para medir mercurio. Si el resultado supera el límite permisible, identifica la causa (amalgamador viejo, mal sellado) y el origen (proceso de trituración del amalgama).<br><br>
+        <strong>Operativa</strong> → Instalan un sistema de ventilación forzada con filtros HEPA para reducir aerosoles. Rotan al asistente entre tareas (esterilización, radiología, asistencia clínica) para que no pase 8 horas seguidas en la misma postura.<br><br>
+        <strong>Organizativa</strong> → En una clínica grande, el Comité de SSL se reúne mensualmente, revisa incidentes, aprueba el programa de seguridad y lo registra ante el INPSASEL. Sin esta estructura organizativa, las otras dos no funcionan de forma sostenida.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 8 – SECCIÓN 3: CONSULTORIO ODONTOLÓGICO
+══════════════════════════════════════════════ -->
+<div id="t8-consultorio" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(124,227,139,.12)">🏥</div>
+    <div>
+      <h2>El Consultorio Odontológico</h2>
+      <p>Tema 8 · Requisitos físicos, ambientales y de seguridad</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-areas">
+    <div class="topic-header" onclick="toggleCard('card-areas')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">🗺</div>
+      <h3>Áreas del Consultorio y Requisitos</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>El consultorio puede ser: clínica dental, consultorio dental, centro de especialidades odontológicas, centro de estética dental, etc.</p>
+      <h4>Características generales</h4>
+      <ul>
+        <li><strong>Flexibilidad</strong> – adaptado a todas las actividades.</li>
+        <li><strong>Funcionalidad</strong> – práctico y útil.</li>
+        <li><strong>Privacidad</strong> – para el paciente.</li>
+        <li><strong>Accesibilidad</strong> – libre circulación.</li>
+        <li><strong>Confort y seguridad.</strong></li>
+      </ul>
+      <h4>Áreas obligatorias</h4>
+      <ul>
+        <li>Área administrativa y recepción.</li>
+        <li>Área de tratamiento.</li>
+        <li>Laboratorio, radiología, esterilización.</li>
+        <li>Sanitarios (pacientes y personal por separado).</li>
+        <li>Área de compresor.</li>
+        <li>Depósito de materiales y equipos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SPECS GRID -->
+  <div class="topic-card" id="card-medidas">
+    <div class="topic-header" onclick="toggleCard('card-medidas')">
+      <div class="topic-icon" style="background:rgba(240,136,62,.1)">📐</div>
+      <h3>Medidas y Especificaciones Técnicas</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-label">Unidad odont. (ANVISA)</span>
+          <span class="spec-val">9 m² mín.</span>
+          <span class="spec-desc">Cabecera a superficie: 80 cm · Laterales: 1 m mín. · Sep. equipos: 2 m</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Unidad (Costa Rica)</span>
+          <span class="spec-val">2.4 × 2 × 4 m</span>
+          <span class="spec-desc">Alto × Ancho × Largo · 15% libre de espacio</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Sala de espera</span>
+          <span class="spec-val">1.2 m²/persona</span>
+          <span class="spec-desc">Para evitar incomodidad e infecciones cruzadas</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Sanitarios públicos</span>
+          <span class="spec-val">2.6 m²</span>
+          <span class="spec-desc">Uno para pacientes, uno para personal</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Central esterilización</span>
+          <span class="spec-val">4.8 m²</span>
+          <span class="spec-desc">Lavado + desinfección + esterilización</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Sala administrativa</span>
+          <span class="spec-val">1.6 m²</span>
+          <span class="spec-desc">Área de gestión del consultorio</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Depósito limpieza</span>
+          <span class="spec-val">2 m mín.</span>
+          <span class="spec-desc">Almacenamiento de materiales de limpieza</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Abastecimiento agua</span>
+          <span class="spec-val">1000 L/unidad</span>
+          <span class="spec-desc">Tanques para ~2 días · Agua potable según normativa</span>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button class="expand-btn" onclick="toggleExpand('exp-medidas')">🔍 ¿Por qué estas medidas?</button>
+        <button class="audio-btn" id="aud-medidas" onclick="readText('medidas-text','aud-medidas')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-medidas" class="expand-content">
+        <p id="medidas-text"><strong>📐 Razonamiento detrás de las medidas:</strong><br><br>
+        Los 9 m² mínimos de ANVISA garantizan que el odontólogo pueda moverse alrededor del sillón sin tropezar con equipos. Los 80 cm detrás de la cabecera son para que el asistente pueda trabajar al lado del dentista (trabajo a 4 manos).<br><br>
+        Los 1.2 m² por persona en la sala de espera no son capricho: pacientes muy juntos generan ansiedad, favorecen contagios (tos, estornudos) y dificultan la circulación de aire limpio.<br><br>
+        Los 1000 litros por unidad son críticos porque en caso de fallo del servicio de agua pública, el consultorio necesita agua para: esterilizar instrumentos, irrigar durante procedimientos, lavado de manos del personal, limpieza de superficies. Sin agua, el consultorio no puede operar de forma segura.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-construc">
+    <div class="topic-header" onclick="toggleCard('card-construc')">
+      <div class="topic-icon" style="background:rgba(210,168,255,.1)">🧱</div>
+      <h3>Materiales, Iluminación y Confort Ambiental</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h4>Superficies</h4>
+      <ul>
+        <li><strong>Paredes, pisos y techos:</strong> lisos.</li>
+        <li><strong>Rodapié:</strong> higiénico, sin ángulos, resistente a desinfectantes.</li>
+        <li><strong>Pinturas:</strong> epóxicas o poliuretano (resistentes a impactos y lavado).</li>
+      </ul>
+      <h4>Iluminación (COVENIN 2249 – 1993)</h4>
+      <ul>
+        <li>Zonas generales: <strong>200 a 5000 luxes</strong>.</li>
+        <li>Área de trabajo localizado: <strong>5000 a 10000 luxes</strong>.</li>
+        <li>Lámparas fluorescentes recomendadas.</li>
+        <li>Colores cálidos en sala de acceso y espera; <strong>fríos en áreas técnicas</strong>.</li>
+        <li>Protección solar: pantallas protectoras (no persianas ni cortinas).</li>
+      </ul>
+      <h4>Confort Térmico e Instalaciones</h4>
+      <ul>
+        <li>Temperatura ideal: <strong>21 – 24 °C</strong>.</li>
+        <li>Humedad relativa: <strong>40 – 60%</strong>.</li>
+        <li>Climatización: tomas de aire exterior, ductos, mantenimiento según normativa.</li>
+        <li>Instalaciones eléctricas: COVENIN 200 – 2000.</li>
+        <li>Compresor: toma externa, protección acústica, ventilación forzada.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-amb')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-amb" onclick="readText('amb-text','aud-amb')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-amb" class="expand-content">
+        <p id="amb-text"><strong>💡 ¿Por qué los pisos deben ser lisos y sin ángulos en el rodapié?</strong><br>
+        Las superficies rugosas o con ángulos entre piso y pared acumulan suciedad y biofilm (colonias de bacterias). En un consultorio dental los aerosoles contaminados se depositan en todas las superficies. Los pisos lisos se pueden limpiar completamente; los rugosos nunca quedan realmente desinfectados.<br><br>
+        <strong>¿Por qué 5000–10000 luxes en la zona de trabajo?</strong><br>
+        La boca es oscura y húmeda. Para distinguir un margen de preparación dental, diferenciar tejido sano de cariado, o colocar una sutura fina, necesitas una iluminación muy potente. Una bombilla de casa (≈300 lux) sería insuficiente. La lámpara del sillón dental llega hasta 25000 lux.<br><br>
+        <strong>¿Por qué el compresor necesita protección acústica?</strong><br>
+        El ruido crónico superior a 85 dB produce pérdida auditiva. Un compresor dental sin aislamiento supera fácilmente ese umbral. La cámara acústica reduce el ruido a niveles seguros para el personal que trabaja 8 horas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-radio">
+    <div class="topic-header" onclick="toggleCard('card-radio')">
+      <div class="topic-icon" style="background:rgba(248,81,73,.1)">☢️</div>
+      <h3>Área de Radiología e Incendios</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h4>Área de Radiología</h4>
+      <ul>
+        <li>Señalización visible obligatoria.</li>
+        <li>Barreras físicas; 2 metros del cabezal al paciente.</li>
+        <li>Paraban (biombo plomado), blindaje estructural.</li>
+        <li>Colimador y revelado de rayos X.</li>
+        <li>Se rige por las <em>Normas Sanitarias para la Autorización y Control de Radiaciones Ionizantes en Medicina, Odontología y Veterinaria (2005)</em>.</li>
+      </ul>
+      <h4>Sistema de Alarmas y Extinción de Incendios</h4>
+      <ul>
+        <li>Salida de emergencia: 0,90 – 1,90 metros.</li>
+        <li>Puertas de escape: resistentes al fuego y humo, se abren hacia adentro (una sola dirección).</li>
+        <li>Piso anti-resbalante en escaleras de escape.</li>
+        <li>Iluminación de emergencia mínimo 90 min (≈10 luxes, a 50 cm del piso).</li>
+        <li>Señalización con letreros y señales luminosas.</li>
+        <li>Regido por COVENIN 2249 – 1993.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 9 – CONSTITUCIÓN
+══════════════════════════════════════════════ -->
+<div id="t9-constituc" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(210,168,255,.12)">⚖️</div>
+    <div>
+      <h2>Marco Jurídico – Constitución Nacional</h2>
+      <p>Tema 9 · Artículos 83, 86, 87 y deberes fundamentales</p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>📌 Contexto:</strong> El marco jurídico venezolano de Salud Ocupacional comenzó a inicios del siglo XX, junto con la aparición de la seguridad social. La <strong>Constitución Nacional (1999)</strong> es la fuente de mayor jerarquía y de ella se derivan todas las demás leyes.
+  </div>
+
+  <div class="topic-card" id="card-arts">
+    <div class="topic-header" onclick="toggleCard('card-arts')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">📜</div>
+      <h3>Artículos Constitucionales Clave</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="law-card">
+        <span class="law-num">Art. 83</span>
+        <p>La salud es un <strong>derecho social fundamental</strong>. Todas las personas tienen derecho a la protección de la salud.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 86</span>
+        <p>Toda persona tiene derecho a la <strong>seguridad social</strong> que garantice la salud y asegure protección en contingencias como riesgos laborales. El Estado tiene la obligación de asegurar la efectividad de este derecho.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 87</span>
+        <p>Todo empleador garantizará a sus trabajadores <strong>condiciones de seguridad, higiene y ambiente de trabajo adecuados</strong>. El Estado tomará medidas y creará instituciones para el control y la promoción de estas condiciones.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 23</span>
+        <p>Los tratados, pactos y convenciones de derechos humanos suscritos por Venezuela tienen <strong>jerarquía constitucional</strong> y prevalecen en el orden interno si son más favorables al trabajador.</p>
+      </div>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-arts')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-arts" onclick="readText('arts-text','aud-arts')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-arts" class="expand-content">
+        <p id="arts-text"><strong>⚖️ Cómo se relacionan estos artículos con un consultorio dental:</strong><br><br>
+        Art. 83 → Tu jefe dental no puede negarte una consulta médica si te lastimas en el trabajo. La salud es un derecho, no un privilegio que te «regala» el patrono.<br><br>
+        Art. 86 → Si sufres un accidente ocupacional (por ejemplo, te clavas una aguja infectada con VIH), el IVSS debe cubrir tu tratamiento antirretroviral, pagado con las cotizaciones que hace tu empleador.<br><br>
+        Art. 87 → El dueño del consultorio <em>está obligado</em> constitucionalmente a darte guantes, bata, tapaboca, vacunas, y un ambiente seguro. No es un favor: es una obligación constitucional.<br><br>
+        Art. 23 → Los convenios de la OIT firmados por Venezuela (como el Convenio 155 sobre seguridad en el trabajo) tienen rango constitucional. Si la LOPCYMAT dice algo menos favorable para el trabajador que el convenio, prevalece el convenio.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-deberes">
+    <div class="topic-header" onclick="toggleCard('card-deberes')">
+      <div class="topic-icon" style="background:rgba(124,227,139,.1)">🔑</div>
+      <h3>Tres Deberes Fundamentales Derivados</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="law-card">
+        <span class="law-num">Art. 87 → Deber de Prevención</span>
+        <p>A cargo del <strong>empleador / patrono</strong>. Debe adoptar medidas preventivas antes de que ocurra el daño.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 87 → Deber de Control y Promoción</span>
+        <p>A cargo del <strong>Estado</strong>. Debe velar porque existan condiciones y un ambiente de trabajo adecuado.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 86 → Deber de Seguridad</span>
+        <p>A cargo de la <strong>Seguridad Social</strong>. Debe asegurar protección en contingencias: enfermedades y accidentes ocupacionales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 9 – LEYES ORGÁNICAS
+══════════════════════════════════════════════ -->
+<div id="t9-leyes" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(240,136,62,.12)">📜</div>
+    <div>
+      <h2>Leyes Orgánicas</h2>
+      <p>Tema 9 · LOTTT, Ley de Salud, Seguridad Social y sus artículos clave</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-lottt">
+    <div class="topic-header" onclick="toggleCard('card-lottt')">
+      <div class="topic-icon" style="background:rgba(240,136,62,.1)">👷</div>
+      <h3>LOTTT – Ley Orgánica del Trabajo (2002)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="law-card">
+        <span class="law-num">Art. 43</span>
+        <p>Los patronos garantizarán condiciones de seguridad, higiene y ambiente adecuados, y son <strong>responsables por enfermedades o accidentes ocupacionales</strong> de sus trabajadores.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 44</span>
+        <p>Obligación de garantizar que los delegados de prevención dispongan de facilidades y que el Comité de Seguridad y Salud Laboral funcione con participación de todos sus integrantes.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 156 – Trabajo Digno</span>
+        <p>El trabajo se llevará en condiciones dignas y seguras, garantizando: desarrollo físico/intelectual/moral, ambiente saludable, protección a la vida, tiempo de descanso y recreación, prevención de acoso.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 158</span>
+        <p>Por razones de salud y seguridad, los trabajadores <strong>no comerán ni dormirán en su puesto de trabajo</strong> (salvo fuerza mayor).</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 164 – Acoso Laboral</span>
+        <p>Se prohíbe el acoso laboral: hostigamiento o conducta abusiva recurrente que atente contra la dignidad del trabajador, perturbe su labor o degrade el ambiente laboral.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 165 – Acoso Sexual</span>
+        <p>Se prohíbe el acoso sexual en todos los centros de trabajo. <em>Venezuela es la única legislación latinoamericana que reconoce explícitamente los riesgos psicosociales de acoso laboral y sexual.</em></p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 334</span>
+        <p>La trabajadora embarazada debe ser trasladada a otro puesto si las condiciones de trabajo pueden afectar el embarazo, <strong>sin rebajar su salario</strong>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-lottt')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-lottt" onclick="readText('lottt-text','aud-lottt')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-lottt" class="expand-content">
+        <p id="lottt-text"><strong>🦷 La LOTTT en el día a día del consultorio dental:</strong><br><br>
+        Art. 158 → Parece obvio pero no lo es: muchos odontólogos comen en el área de trabajo por falta de tiempo. Esto está prohibido porque los guantes contaminados, los aerosoles y las superficies del consultorio pueden contaminar los alimentos y causar infecciones al trabajador.<br><br>
+        Art. 334 → Una odontóloga embarazada que trabaja con mercurio, rayos X, o anestésicos locales (como el halotano, si usa sedación) debe ser trasladada a tareas administrativas o de docencia sin perder su salario. El mercurio es altamente teratogénico (daña al feto).<br><br>
+        Art. 165 → Si el dueño de la clínica acosa sexualmente a una asistente dental, esto tiene consecuencias legales específicas en la LOTTT. No es solo «mal comportamiento», es una infracción tipificada.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-losalud">
+    <div class="topic-header" onclick="toggleCard('card-losalud')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">🏥</div>
+      <h3>Ley Orgánica de Salud (1998) y Seguridad Social (2002)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h4>Ley Orgánica de Salud – 1998</h4>
+      <div class="law-card">
+        <span class="law-num">Art. 2</span>
+        <p>Salud es no solo la ausencia de enfermedades sino el <strong>completo estado de bienestar físico, mental, social y ambiental</strong>.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 25</span>
+        <p>La promoción y conservación de la salud tiene por objeto crear una <strong>cultura sanitaria</strong> como base para la salud de personas, familias y comunidad.</p>
+      </div>
+      <h4>Ley Orgánica del Sistema de Seguridad Social – 2002</h4>
+      <div class="law-card">
+        <span class="law-num">Art. 17</span>
+        <p>El Sistema de Seguridad Social garantiza el derecho a la salud y las prestaciones por: maternidad, paternidad, enfermedades y accidentes de cualquier origen, magnitud y duración.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 18</span>
+        <p>Garantiza: promoción de salud laboral, ambiente seguro, recreación, prevención, <strong>atención integral, rehabilitación, reentrenamiento y reinserción</strong> de trabajadores enfermos o accidentados.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 94</span>
+        <p>Se crea el <strong>Régimen Prestacional de Seguridad y Salud en el Trabajo</strong> (RPSST), responsable de la promoción del trabajo seguro, control de condiciones laborales y prevención de accidentes/enfermedades.</p>
+      </div>
+      <div class="law-card">
+        <span class="law-num">Art. 96</span>
+        <p>Las pensiones por discapacidad y demás prestaciones se financian con <strong>cotizaciones del empleador</strong> según lo establezca la LOPCYMAT.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 9 – LOPCYMAT
+══════════════════════════════════════════════ -->
+<div id="t9-lopcymat" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(124,227,139,.12)">🛡</div>
+    <div>
+      <h2>LOPCYMAT</h2>
+      <p>Ley Orgánica de Prevención, Condiciones y Medio Ambiente de Trabajo · 1986/2005</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-lopc-obj">
+    <div class="topic-header" onclick="toggleCard('card-lopc-obj')">
+      <div class="topic-icon" style="background:rgba(124,227,139,.1)">🎯</div>
+      <h3>4 Objetos de la LOPCYMAT</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <ul>
+        <li><strong>1.</strong> Establecer instituciones que garanticen a los trabajadores condiciones de seguridad y salud.</li>
+        <li><strong>2.</strong> Velar por el bienestar del ambiente de trabajo para garantizar la seguridad física y mental.</li>
+        <li><strong>3.</strong> Establecer programas de prevención de enfermedades o accidentes y su reparación.</li>
+        <li><strong>4.</strong> Regular derechos y deberes de trabajadores y empleadores, estableciendo sanciones y responsabilidades.</li>
+      </ul>
+      <div class="warn-box">⚡ La LOPCYMAT aplica a todos los sectores <strong>excepto</strong> los miembros de la Fuerza Armada Nacional Bolivariana.</div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-inpsasel">
+    <div class="topic-header" onclick="toggleCard('card-inpsasel')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">🏛</div>
+      <h3>INPSASEL – Instituto Nacional de Prevención, Salud y Seguridad</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Instituto autónomo creado por la LOPCYMAT (Art. 15). Sus competencias (Art. 18):</p>
+      <ul>
+        <li>Establecer políticas y el plan nacional de salud y seguridad.</li>
+        <li>Hacer proyectos y normas en SSL.</li>
+        <li>Elaborar guías técnicas de prevención.</li>
+        <li>Capacitar a los trabajadores.</li>
+        <li>Llevar control de accidentes y enfermedades ocupacionales.</li>
+        <li>Realizar investigaciones.</li>
+      </ul>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-inps')">🔍 ¿Qué hace el INPSASEL en la práctica?</button>
+        <button class="audio-btn" id="aud-inps" onclick="readText('inps-text','aud-inps')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-inps" class="expand-content">
+        <p id="inps-text"><strong>🏛 El INPSASEL en odontología:</strong><br><br>
+        El INPSASEL puede visitar tu consultorio sin previo aviso e inspeccionar: si tienes el programa de SSL activo y registrado, si los trabajadores tienen los EPP correctos, si el Comité de SSL existe y funciona, si los delegados de prevención están elegidos y registrados, si declaraste los accidentes de trabajo en las 24 horas reglamentarias.<br><br>
+        También emite las normas técnicas NT-01 (cómo hacer el programa de seguridad) y NT-02 (cómo declarar enfermedades ocupacionales). Un odontólogo que trabaja con mercurio y desarrolla neuropatía puede declarar ante el INPSASEL su enfermedad como ocupacional para recibir la indemnización correspondiente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-delegados">
+    <div class="topic-header" onclick="toggleCard('card-delegados')">
+      <div class="topic-icon" style="background:rgba(210,168,255,.1)">👥</div>
+      <h3>Delegados de Prevención (Art. 41–43)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Representantes de los trabajadores ante el Comité de Seguridad y Salud Laboral.</p>
+      <h4>Número mínimo según trabajadores (LOPCYMAT Art. 41)</h4>
+      <table class="del-table">
+        <thead>
+          <tr><th>Trabajadores</th><th>Delegados (LOPCYMAT)</th><th>Delegados (Reglamento)</th><th>Rep. Patrono</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hasta 10</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>11 – 50</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td>51 – 250</td><td>3</td><td>3</td><td>3</td></tr>
+          <tr><td>251 – 500</td><td>4 (LOPC: +1/500)</td><td>4</td><td>4</td></tr>
+          <tr><td>501 +</td><td>+1 c/500 o fracción</td><td>5</td><td>5</td></tr>
+        </tbody>
+      </table>
+      <h4>Atribuciones (Art. 42)</h4>
+      <ul>
+        <li>Constituir parte del Comité de SSL.</li>
+        <li>Recibir denuncias de situaciones inseguras.</li>
+        <li>Verificar que se cumplen las normativas de condiciones laborales.</li>
+      </ul>
+      <h4>Facultades (Art. 43)</h4>
+      <ul>
+        <li>Acompañar a técnicos en evaluaciones del ambiente de trabajo.</li>
+        <li>Solicitar información al empleador sobre daños en la salud.</li>
+        <li>Visitar los lugares de trabajo y áreas de recreación.</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>⚡ Protecciones del Delegado:</strong> inamovilidad laboral por <strong>2 años</strong>. Su tiempo de función es parte de la jornada laboral. No puede ser detenido, trasladado ni desmejorado en sus condiciones.
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-comite">
+    <div class="topic-header" onclick="toggleCard('card-comite')">
+      <div class="topic-icon" style="background:rgba(240,136,62,.1)">🤝</div>
+      <h3>Comité de Seguridad y Salud Laboral (Art. 46–49)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Órgano <strong>paritario</strong> (igual número de representantes de trabajadores y patrono). Debe existir en todo centro de trabajo.</p>
+      <h4>Atribuciones (Art. 47)</h4>
+      <ul>
+        <li>Elaborar el programa de salud y seguridad.</li>
+        <li>Control de las condiciones peligrosas.</li>
+      </ul>
+      <h4>Facultades (Art. 48)</h4>
+      <ul>
+        <li>Aprobar el programa de SSL (debe registrarse en INPSASEL).</li>
+        <li>Vigilar condiciones de SSL.</li>
+        <li>Supervisar servicios de salud.</li>
+        <li>Denunciar condiciones inseguras.</li>
+        <li>Prestar asesoría a empleadores y trabajadores.</li>
+      </ul>
+      <h4>Quién lo constituye (Art. 49)</h4>
+      <ul>
+        <li>Delegados de prevención.</li>
+        <li>Empleadores.</li>
+        <li>INPSASEL (supervisa su constitución).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-derechos">
+    <div class="topic-header" onclick="toggleCard('card-derechos')">
+      <div class="topic-icon" style="background:rgba(124,227,139,.1)">⚖️</div>
+      <h3>Derechos y Deberes en la LOPCYMAT</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h4>Derechos de los Trabajadores</h4>
+      <ul>
+        <li>Desarrollar labores en ambiente adecuado para la salud física y mental.</li>
+        <li>Ser notificados de los riesgos.</li>
+        <li>Ser formados y capacitados.</li>
+        <li>Participar y verificar condiciones de trabajo.</li>
+        <li>Rehusarse o alejarse de condiciones peligrosas.</li>
+        <li>Denunciar ante el INPSASEL.</li>
+        <li>Pedir inspecciones.</li>
+      </ul>
+      <h4>Deberes de los Trabajadores</h4>
+      <ul>
+        <li>Cumplir normas de SSL.</li>
+        <li>Usar adecuadamente los sistemas de control de condiciones inseguras.</li>
+        <li>Usar correctamente los EPP y las instalaciones de saneamiento.</li>
+      </ul>
+      <h4>Derechos de los Empleadores</h4>
+      <ul>
+        <li>Exigir el cumplimiento de normas de higiene, seguridad y ergonomía.</li>
+        <li>Participar en el Comité de SSL.</li>
+      </ul>
+      <h4>Deberes de los Empleadores</h4>
+      <ul>
+        <li>Garantizar condiciones de salud, higiene, seguridad y bienestar.</li>
+        <li>Organizar el trabajo con programas de recreación.</li>
+        <li>Establecer programas de seguridad; evitar acoso y discriminación.</li>
+        <li>Implementar los servicios de seguridad en el trabajo.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 9 – INFRACCIONES
+══════════════════════════════════════════════ -->
+<div id="t9-sanciones" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(248,81,73,.12)">⚠️</div>
+    <div>
+      <h2>Infracciones y Sanciones</h2>
+      <p>Tema 9 · Art. 116–120 LOPCYMAT · Tipos de responsabilidad</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-respons">
+    <div class="topic-header" onclick="toggleCard('card-respons')">
+      <div class="topic-icon" style="background:rgba(248,81,73,.1)">⚖️</div>
+      <h3>Tipos de Responsabilidad (Art. 116–117)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>El incumplimiento del empleador en materia de SSL da lugar a:</p>
+      <ul>
+        <li><strong>Responsabilidad Administrativa</strong> – multas en Unidades Tributarias.</li>
+        <li><strong>Responsabilidad Penal</strong> – según gravedad del incumplimiento.</li>
+        <li><strong>Responsabilidad Civil</strong> – indemnización por daños y perjuicios.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-infracciones">
+    <div class="topic-header" onclick="toggleCard('card-infracciones')">
+      <div class="topic-icon" style="background:rgba(210,153,34,.1)">🚨</div>
+      <h3>Clasificación de Infracciones (Art. 118–120)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="infraction-grid">
+        <div class="inf-card inf-leve">
+          <span class="badge">LEVE</span>
+          <div class="ut">hasta 25 U.T.</div>
+          <small style="color:var(--text-muted)">por trabajador expuesto</small>
+          <ul style="margin-top:.7rem">
+            <li>No responder a solicitudes de mejoras.</li>
+            <li>Elaborar el Programa de SSL sin participación de trabajadores.</li>
+            <li>No garantizar saneamiento básico en los puestos.</li>
+            <li>No dar formación teórico-práctica periódica.</li>
+            <li>No colocar índices de accidentes visibles.</li>
+          </ul>
+        </div>
+        <div class="inf-card inf-grave">
+          <span class="badge">GRAVE</span>
+          <div class="ut">26 – 75 U.T.</div>
+          <small style="color:var(--text-muted)">por trabajador expuesto</small>
+          <ul style="margin-top:.7rem">
+            <li>No evaluar niveles de peligrosidad.</li>
+            <li>Obstaculizar elecciones de delegados.</li>
+            <li>No desarrollar programas de educación y capacitación.</li>
+            <li>No identificar/evaluar condiciones que afecten salud física y mental.</li>
+          </ul>
+        </div>
+        <div class="inf-card inf-muy">
+          <span class="badge">MUY GRAVE</span>
+          <div class="ut">76 – 100 U.T.</div>
+          <small style="color:var(--text-muted)">por trabajador expuesto</small>
+          <ul style="margin-top:.7rem">
+            <li>No pagar vacaciones al trabajador.</li>
+            <li>No dar tiempo de descanso en la jornada diaria.</li>
+            <li>Jornadas que excedan las 8 horas.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:1rem">
+        <button class="expand-btn" onclick="toggleExpand('exp-infr')">🔍 Ejemplos en odontología</button>
+        <button class="audio-btn" id="aud-infr" onclick="readText('infr-text','aud-infr')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-infr" class="expand-content">
+        <p id="infr-text"><strong>🦷 Ejemplos de infracciones en un consultorio dental:</strong><br><br>
+        <strong>Leve:</strong> El dueño de la clínica no coloca en la pared del pasillo el registro de accidentes e incidentes del año. Multa: hasta 25 U.T. por cada trabajador.<br><br>
+        <strong>Grave:</strong> El director de la clínica se entera de que los trabajadores quieren elegir un delegado de prevención y convoca reuniones para «persuadirlos» de no hacerlo. Esto es obstaculizar elecciones: 26–75 U.T. por trabajador.<br><br>
+        <strong>Muy grave:</strong> En una clínica dental privada muy ocupada, los odontólogos trabajan de 7am a 7pm (12 horas) sin hora de almuerzo establecida, 6 días a la semana. Esto viola el Art. 120 (jornada mayor a 8h) y podría acumular multas enormes multiplicadas por cada empleado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-declaracion">
+    <div class="topic-header" onclick="toggleCard('card-declaracion')">
+      <div class="topic-icon" style="background:rgba(88,196,220,.1)">📋</div>
+      <h3>Declaración de Accidentes y Enfermedades (Art. 73)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>El empleador debe informar de forma <strong>inmediata</strong> ante:</p>
+      <ul>
+        <li>INPSASEL</li>
+        <li>Comité de Seguridad y Salud Laboral</li>
+        <li>Sindicato</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>⏰ Plazo formal:</strong> La declaración de accidentes de trabajo y enfermedades ocupacionales debe realizarse dentro de las <strong>24 horas</strong> siguientes a la ocurrencia del accidente o del diagnóstico de la enfermedad.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TEMA 9 – NORMAS
+══════════════════════════════════════════════ -->
+<div id="t9-normas" class="section">
+  <div class="section-title">
+    <div class="ico" style="background:rgba(88,196,220,.12)">🌐</div>
+    <div>
+      <h2>Normas Internacionales y Nacionales</h2>
+      <p>Tema 9 · OIT, COVENIN, Normas Técnicas y Reglamentos</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-oit">
+    <div class="topic-header" onclick="toggleCard('card-oit')">
+      <div class="topic-icon" style="background:rgba(210,168,255,.1)">🌍</div>
+      <h3>Normas Internacionales – OIT</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>Son instrumentos jurídicos preparados por la OIT que establecen principios y derechos básicos en el trabajo. Se clasifican en:</p>
+      <ul>
+        <li><strong>Convenios:</strong> tratados internacionales legalmente vinculantes que los Estados miembros pueden ratificar.</li>
+        <li><strong>Recomendaciones:</strong> resoluciones complementarias que dan directrices más detalladas (pueden ser autónomas).</li>
+      </ul>
+      <h4>Ejemplos relevantes</h4>
+      <div class="law-card"><span class="law-num">Conv. 19 + Rec. 25</span><p>Igualdad de trato para los trabajadores.</p></div>
+      <div class="law-card"><span class="law-num">Conv. 81 + Rec. 81</span><p>Inspección del trabajo en la industria y el comercio.</p></div>
+      <div class="law-card"><span class="law-num">Conv. 120 + Rec. 120</span><p>Higiene en el comercio y la oficina.</p></div>
+      <p style="margin-top:.7rem;font-size:.82rem;color:var(--text-muted)">Regl. Parcial LOPCYMAT Art. 6 → Las normas de la OIT ratificadas por Venezuela privarán sobre cualquier ley de rango legal si son más favorables al trabajador.</p>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-covenin">
+    <div class="topic-header" onclick="toggleCard('card-covenin')">
+      <div class="topic-icon" style="background:rgba(124,227,139,.1)">🇻🇪</div>
+      <h3>Normas Nacionales – COVENIN y Normas Técnicas</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <h4>COVENIN (Comisión Venezolana de Normas Industriales)</h4>
+      <p>Organismo encargado de programar y coordinar las actividades de normalización y calidad en Venezuela. Su objeto: establecer las condiciones óptimas y permisibles ante los diferentes riesgos ocupacionales.</p>
+      <h4>Normas COVENIN aplicadas en odontología</h4>
+      <div class="law-card"><span class="law-num">COVENIN 200 – 2000</span><p>Instalaciones eléctricas en edificios (aplica a equipos odontológicos, climatización, etc.).</p></div>
+      <div class="law-card"><span class="law-num">COVENIN 2249 – 1993</span><p>Iluminación en tareas y lugares de trabajo. Define los luxes requeridos por área. También rige la iluminación de emergencia (mín. 90 min, ≈10 lux a 50 cm del piso).</p></div>
+      <h4>Normas Técnicas del INPSASEL</h4>
+      <div class="law-card"><span class="law-num">NT-01 (2008)</span><p>Elaboración, implementación y evaluación del Programa de Salud y Seguridad en el Trabajo.</p></div>
+      <div class="law-card"><span class="law-num">NT-02</span><p>Declaración de enfermedades ocupacionales.</p></div>
+      <div class="btn-row">
+        <button class="expand-btn" onclick="toggleExpand('exp-cov')">🔍 Ampliar información</button>
+        <button class="audio-btn" id="aud-cov" onclick="readText('cov-text','aud-cov')"><span class="pulse"></span> Escuchar</button>
+      </div>
+      <div id="exp-cov" class="expand-content">
+        <p id="cov-text"><strong>📋 Jerarquía normativa completa en SSL venezolana (de mayor a menor):</strong><br><br>
+        1. Constitución Nacional (1999)<br>
+        2. Tratados y Convenios internacionales ratificados (si son más favorables)<br>
+        3. Leyes Orgánicas: LOPCYMAT, LOTTT, Ley de Seguridad Social, Ley de Salud<br>
+        4. Reglamentos: Regl. Parcial LOPCYMAT (2013), Regl. Condiciones H&S (1973)<br>
+        5. Normas COVENIN (200-2000, 2249-1993, etc.)<br>
+        6. Normas Técnicas INPSASEL (NT-01, NT-02)<br><br>
+        En caso de conflicto, siempre prevalece la norma de mayor jerarquía, o la más favorable al trabajador si son del mismo rango.<br><br>
+        <strong>¿Cómo aplica el NT-01 en tu futuro consultorio?</strong> Cuando abras tu clínica dental con personal, debes elaborar un Programa de SSL siguiendo la NT-01: identificar riesgos por puesto, establecer medidas preventivas, capacitar al personal, hacer el Comité de SSL, registrarlo ante el INPSASEL y actualizar anualmente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic-card" id="card-prelacion">
+    <div class="topic-header" onclick="toggleCard('card-prelacion')">
+      <div class="topic-icon" style="background:rgba(240,136,62,.1)">🔢</div>
+      <h3>Prelación de Fuentes Jurídicas (Regl. LOPCYMAT Art. 7)</h3>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="topic-body">
+      <p>En los procedimientos administrativos de SSL, las normas se aplican en este orden:</p>
+      <ul>
+        <li><strong>1.</strong> Ley Orgánica de Prevención, Condiciones y Medio Ambiente de Trabajo (LOPCYMAT).</li>
+        <li><strong>2.</strong> Ley Orgánica del Trabajo y su Reglamento (LOTTT).</li>
+        <li><strong>3.</strong> Ley Orgánica Procesal del Trabajo.</li>
+        <li><strong>4.</strong> Ley Orgánica de Procedimientos Administrativos.</li>
+        <li><strong>5.</strong> Código de Procedimiento Civil.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ══════════════════════════════════════════════
+     TUTOR FLOTANTE – JORGE ÑAÑEZ
+══════════════════════════════════════════════ -->
+<div id="tutor-float">
+  <div class="tutor-panel" id="tutor-panel">
+    <div class="tutor-header">
+      <div class="tutor-avatar">👨‍🏫</div>
+      <div>
+        <div class="t-name">Prof. Jorge Ñañez</div>
+        <div class="t-title">Salud y Seguridad Ocupacional · Odontología</div>
+      </div>
+      <button class="tutor-close" onclick="toggleTutor()">✕</button>
+    </div>
+    <div class="ctx-chips" id="ctx-chips">
+      <button class="ctx-chip active" data-ctx="general" onclick="setCtx(this,'general')">General</button>
+      <button class="ctx-chip" data-ctx="t8" onclick="setCtx(this,'t8')">Tema 8</button>
+      <button class="ctx-chip" data-ctx="t9" onclick="setCtx(this,'t9')">Tema 9</button>
+      <button class="ctx-chip" data-ctx="clinica" onclick="setCtx(this,'clinica')">Clínica dental</button>
+      <button class="ctx-chip" data-ctx="leyes" onclick="setCtx(this,'leyes')">Leyes</button>
+    </div>
+    <div class="tutor-messages" id="tutor-msgs">
+      <div class="msg bot">¡Hola Joe! 👋 Soy el Prof. Ñañez. Estoy aquí para ayudarte a entender Salud y Seguridad Laboral con ejemplos del mundo dental real. Puedes preguntarme sobre cualquier tema de estos dos temas, pedirme ejemplos, analogías o que te explique artículos de ley de forma sencilla. ¡Adelante!</div>
+    </div>
+    <div class="tutor-input-row">
+      <input class="tutor-input" id="tutor-inp" placeholder="Pregúntale al Prof. Ñañez…" onkeydown="if(event.key==='Enter')sendTutor()">
+      <button class="tutor-send" onclick="sendTutor()">➤</button>
+    </div>
+  </div>
+  <button class="tutor-btn" onclick="toggleTutor()">
+    👨‍🏫
+    <span class="notif" id="tutor-notif"></span>
+  </button>
+</div>
+
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── TABS ──
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── CARDS ──
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// ── EXPAND ──
+function toggleExpand(id) {
+  const el = document.getElementById(id);
+  const btn = el.previousElementSibling.querySelector ? el.previousElementSibling : el.parentElement.querySelector('.expand-btn');
+  el.classList.toggle('visible');
+}
+
+// ── AUDIO ──
+let currentUtterance = null;
+let currentAudBtn = null;
+
+function readText(textId, btnId) {
+  if (!('speechSynthesis' in window)) {
+    alert('Tu navegador no soporta síntesis de voz. Prueba en Chrome o Edge.');
+    return;
+  }
+
+  const btn = document.getElementById(btnId);
+  
+  // If already playing this button, stop
+  if (currentAudBtn === btnId && window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    btn.classList.remove('playing');
+    btn.querySelector('.pulse').style.animationPlayState = 'paused';
+    currentAudBtn = null;
+    return;
+  }
+
+  // Stop any existing
+  if (window.speechSynthesis.speaking) {
+    window.speechSynthesis.cancel();
+    if (currentAudBtn) {
+      const oldBtn = document.getElementById(currentAudBtn);
+      if (oldBtn) { oldBtn.classList.remove('playing'); }
+    }
+  }
+
+  // Make sure expand is visible
+  const expEl = document.getElementById(textId)?.closest('.expand-content');
+  if (expEl && !expEl.classList.contains('visible')) {
+    expEl.classList.add('visible');
+  }
+
+  const textEl = document.getElementById(textId);
+  if (!textEl) return;
+  const text = textEl.innerText || textEl.textContent;
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'es-ES';
+  utterance.rate = 0.92;
+  utterance.pitch = 1;
+
+  // Try to get a good Spanish voice
+  const voices = window.speechSynthesis.getVoices();
+  const esVoice = voices.find(v => v.lang.startsWith('es'));
+  if (esVoice) utterance.voice = esVoice;
+
+  utterance.onstart = () => {
+    btn.classList.add('playing');
+    currentAudBtn = btnId;
+  };
+  utterance.onend = () => {
+    btn.classList.remove('playing');
+    currentAudBtn = null;
+  };
+  utterance.onerror = () => {
+    btn.classList.remove('playing');
+    currentAudBtn = null;
+  };
+
+  currentUtterance = utterance;
+  window.speechSynthesis.speak(utterance);
+}
+
+// ── TUTOR ──
+let tutorOpen = false;
+let tutorCtx = 'general';
+const tutorHistory = [
+  { role: 'user', content: 'Eres el Prof. Jorge Ñañez, docente de Salud y Seguridad Laboral en Odontología. Hablas de manera amigable, clara y didáctica. Joe es una estudiante de primer año de odontología. Usa ejemplos relacionados con el consultorio dental. Responde siempre en español. Sé conciso pero completo.' }
+];
+
+function toggleTutor() {
+  tutorOpen = !tutorOpen;
+  const panel = document.getElementById('tutor-panel');
+  const notif = document.getElementById('tutor-notif');
+  panel.classList.toggle('open', tutorOpen);
+  if (notif) notif.style.display = tutorOpen ? 'none' : '';
+}
+
+function setCtx(chip, ctx) {
+  tutorCtx = ctx;
+  document.querySelectorAll('.ctx-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+}
+
+function addMsg(text, role) {
+  const msgs = document.getElementById('tutor-msgs');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+async function sendTutor() {
+  const inp = document.getElementById('tutor-inp');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+
+  addMsg(text, 'user');
+
+  const ctxNote = {
+    general: '',
+    t8: ' [El alumno pregunta sobre el Tema 8: Salud y Seguridad Laboral, técnicas de prevención y requisitos del consultorio odontológico.]',
+    t9: ' [El alumno pregunta sobre el Tema 9: Marco Jurídico de la Salud Ocupacional en Venezuela, leyes, LOPCYMAT, infracciones.]',
+    clinica: ' [El alumno quiere un ejemplo aplicado al consultorio dental.]',
+    leyes: ' [El alumno pregunta sobre las leyes venezolanas de SSL.]'
+  }[tutorCtx];
+
+  tutorHistory.push({ role: 'user', content: text + ctxNote });
+
+  const loading = addMsg('✏️ El Prof. Ñañez está escribiendo…', 'bot loading');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'Eres el Prof. Jorge Ñañez, docente universitario de Salud y Seguridad Laboral en Odontología en Venezuela. Hablas de manera amigable, clara, precisa y didáctica. Tu alumna se llama Joe y es estudiante de primer año de odontología. Usa ejemplos concretos del consultorio dental. Responde siempre en español. Sé conciso pero completo (máx. 3 párrafos). No uses markdown ni asteriscos, escribe en texto simple.',
+        messages: tutorHistory.slice(1)
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Lo siento, no pude procesar tu pregunta. Intenta de nuevo.';
+    
+    loading.remove();
+    addMsg(reply, 'bot');
+    tutorHistory.push({ role: 'assistant', content: reply });
+
+  } catch(err) {
+    loading.remove();
+    addMsg('Ups, no puedo conectarme ahora. Pero puedo recordarte: ¡la prevención siempre va antes que la protección! 😄 Intenta de nuevo en un momento.', 'bot');
+  }
+}
+
+// ── SCROLL TOP ──
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top');
+  btn.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── ENSURE VOICES LOAD (for safari/chrome) ──
+window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+</script>
+</body>
+</html>
